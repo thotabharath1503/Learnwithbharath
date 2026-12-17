@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZYRO STORE | Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <h1 class="logo">ZYRO<span>STORE</span></h1>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+
+            <div class="cart">
+                🛒 Cart <span id="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Discover Your Style</h2>
+            <p>Upgrade your lifestyle with our latest collections.</p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+
+        <h2>Our Products</h2>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search products..."
+        >
+
+        <div class="product-container" id="product-container">
+        </div>
+
+    </section>
+
+    <!-- Shopping Cart -->
+    <section class="cart-section" id="cart-section">
+
+        <h2>Your Shopping Cart</h2>
+
+        <div id="cart-items"></div>
+
+        <h3>Total: ₹<span id="total">0</span></h3>
+
+        <button class="btn" onclick="checkout()">Checkout</button>
+
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2>About Zyro Store</h2>
+        <p>
+            Zyro Store is your destination for quality products,
+            affordable prices and a better shopping experience.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Zyro Store. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
