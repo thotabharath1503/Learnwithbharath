@@ -202,3 +202,85 @@ footer {
     }
 
 }
+
+/* Payment Modal */
+
+.payment-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.payment-box {
+    background: white;
+    padding: 30px;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.payment-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #111;
+}
+
+.payment-box h3 {
+    margin: 15px 0;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.payment-options label {
+    background: #f2f2f2;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.payment-details {
+    display: none;
+    margin-top: 20px;
+}
+
+.payment-details input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.card-row {
+    display: flex;
+    gap: 10px;
+}
+
+.pay-btn {
+    width: 100%;
+    margin-top: 15px;
+    font-size: 16px;
+}

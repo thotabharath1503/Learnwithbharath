@@ -214,3 +214,140 @@ function checkout() {
 displayProducts(products);
 
 displayCart();
+// Open Checkout
+
+function openCheckout() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    document.getElementById("payment-total").innerText =
+        cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    document.getElementById("payment-modal").style.display = "flex";
+}
+
+
+// Close Checkout
+
+function closeCheckout() {
+
+    document.getElementById("payment-modal").style.display = "none";
+
+}
+
+
+// Payment Method Selection
+
+document.querySelectorAll('input[name="payment"]').forEach(radio => {
+
+    radio.addEventListener("change", function() {
+
+        document.getElementById("upi-section").style.display = "none";
+
+        document.getElementById("card-section").style.display = "none";
+
+        if (this.value === "UPI") {
+
+            document.getElementById("upi-section").style.display = "block";
+
+        }
+
+        if (this.value === "CARD") {
+
+            document.getElementById("card-section").style.display = "block";
+
+        }
+
+    });
+
+});
+
+
+// Process Payment
+
+function processPayment() {
+
+    const selectedPayment = document.querySelector(
+        'input[name="payment"]:checked'
+    );
+
+    if (!selectedPayment) {
+        alert("Please select a payment method!");
+        return;
+    }
+
+    const method = selectedPayment.value;
+
+    if (method === "UPI") {
+
+        const upi = document.getElementById("upi-id").value.trim();
+
+        if (!/^[\w.-]+@[\w.-]+$/.test(upi)) {
+            alert("Enter a valid UPI ID!");
+            return;
+        }
+
+    }
+
+    if (method === "CARD") {
+
+        const card = document.getElementById("card-number").value.replace(/\s/g, "");
+
+        const holder = document.getElementById("card-holder").value.trim();
+
+        const expiry = document.getElementById("expiry").value.trim();
+
+        const cvv = document.getElementById("cvv").value.trim();
+
+        if (!/^\d{12,19}$/.test(card)) {
+            alert("Enter a valid card number!");
+            return;
+        }
+
+        if (!holder) {
+            alert("Enter card holder name!");
+            return;
+        }
+
+        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
+            alert("Enter expiry in MM/YY format!");
+            return;
+        }
+
+        if (!/^\d{3,4}$/.test(cvv)) {
+            alert("Enter a valid CVV!");
+            return;
+        }
+
+    }
+
+    // Calculate total
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    // Demo order confirmation
+
+    const orderId = "ZYRO" + Date.now();
+
+    alert(
+        "Order placed successfully!\n\n" +
+        "Order ID: " + orderId + "\n" +
+        "Amount: ₹" + total + "\n" +
+        "Payment Method: " + method
+    );
+
+    // Clear cart
+
+    cart = [];
+
+    saveCart();
+
+    closeCheckout();
+
+}

@@ -59,7 +59,103 @@
 
         <h3>Total: ₹<span id="total">0</span></h3>
 
-        <button class="btn" onclick="checkout()">Checkout</button>
+      <button class="btn" onclick="openCheckout()">
+    Proceed to Payment
+</button>
+
+<!-- Payment Modal -->
+<div id="payment-modal" class="payment-modal">
+
+    <div class="payment-box">
+
+        <button class="close-btn" onclick="closeCheckout()">✖</button>
+
+        <h2>ZYRO CHECKOUT</h2>
+
+        <h3>Order Summary</h3>
+
+        <p>Total Amount: ₹<span id="payment-total">0</span></p>
+
+        <h3>Select Payment Method</h3>
+
+        <div class="payment-options">
+
+            <label>
+                <input type="radio" name="payment" value="UPI">
+                UPI Payment
+            </label>
+
+            <label>
+                <input type="radio" name="payment" value="CARD">
+                Credit / Debit Card
+            </label>
+
+            <label>
+                <input type="radio" name="payment" value="COD">
+                Cash on Delivery
+            </label>
+
+        </div>
+
+        <!-- UPI -->
+        <div id="upi-section" class="payment-details">
+
+            <h3>UPI Details</h3>
+
+            <input
+                type="text"
+                id="upi-id"
+                placeholder="Enter UPI ID (example@upi)"
+            >
+
+        </div>
+
+        <!-- Card -->
+        <div id="card-section" class="payment-details">
+
+            <h3>Card Details</h3>
+
+            <input
+                type="text"
+                id="card-number"
+                placeholder="Card Number"
+                maxlength="19"
+                inputmode="numeric"
+            >
+
+            <input
+                type="text"
+                id="card-holder"
+                placeholder="Card Holder Name"
+            >
+
+            <div class="card-row">
+
+                <input
+                    type="text"
+                    id="expiry"
+                    placeholder="MM/YY"
+                    maxlength="5"
+                >
+
+                <input
+                    type="password"
+                    id="cvv"
+                    placeholder="CVV"
+                    maxlength="4"
+                >
+
+            </div>
+
+        </div>
+
+        <button class="btn pay-btn" onclick="processPayment()">
+            Place Order
+        </button>
+
+    </div>
+
+</div>
 
     </section>
 
